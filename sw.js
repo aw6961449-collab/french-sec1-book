@@ -1,4 +1,4 @@
-const CACHE = 'fr-book-v5';
+const CACHE = 'fr-book-v6';
 const ASSETS = [
     './',
     './index.html',
