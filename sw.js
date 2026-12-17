@@ -1,15 +1,15 @@
-const CACHE = 'fr-book-v3';
+const CACHE = 'fr-book-v4';
 const ASSETS = [
     './',
     './index.html',
-    './main.js?v=2',
+    './main.js?v=3',
     './main.css?v=1',
     './explain-data.js?v=1',
     './letters-data.js?v=1',
-    './quiz-l1.js?v=1',
-    './quiz-l2.js?v=1',
-    './quiz-l3.js?v=1',
-    './quiz-l4.js?v=1',
+    './quiz-l1.js?v=2',
+    './quiz-l2.js?v=2',
+    './quiz-l3.js?v=2',
+    './quiz-l4.js?v=2',
     './exams-data.js?v=1',
     './manifest.webmanifest',
     './icon-192.png',

@@ -14967,17 +14967,32 @@ Error generating stack: ` + i.message + `
       type: "button", className: "de-opt", "data-state": state, disabled: disabled, onClick: onClick
     }, h("span", { className: "de-opt-key", dir: "ltr" }, label), h("span", { className: "de-opt-text", dir: "auto" }, text));
   }
+  function optionOrder(item) {
+    let seed = 0;
+    String(item.q).split("").forEach((ch) => { seed = (seed * 31 + ch.charCodeAt(0)) % 2147483647; });
+    const order = item.o.map((_, i) => i);
+    let state = seed || 7;
+    const next = () => { state = (state * 1103515245 + 12345) % 2147483648; return state / 2147483648; };
+    for (let i = order.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(next() * (i + 1));
+      const swap = order[i];
+      order[i] = order[j];
+      order[j] = swap;
+    }
+    return order;
+  }
   function McqItem({ item, number, id, store, onChange }) {
     const chosen = store[id];
     const answered = chosen !== undefined;
+    const order = optionOrder(item);
     return h("div", { className: "de-q", "data-answered": answered ? "true" : "false" },
       h("p", { className: "de-q-text" }, h("span", { className: "de-q-num", dir: "ltr" }, number), h("span", { className: "de-q-body", dir: "auto" }, item.q)),
-      h("div", { className: "de-q-options" }, item.o.map((opt, i) => {
+      h("div", { className: "de-q-options" }, order.map((orig, k) => {
         let state = "idle";
-        if (answered) state = i === item.c ? "correct" : (i === chosen ? "wrong" : "dim");
+        if (answered) state = orig === item.c ? "correct" : (orig === chosen ? "wrong" : "dim");
         return h(OptionButton, {
-          key: i, label: LETTERS[i], text: opt, state: state, disabled: answered,
-          onClick: () => { if (!answered) onChange(i); }
+          key: k, label: LETTERS[k], text: item.o[orig], state: state, disabled: answered,
+          onClick: () => { if (!answered) onChange(orig); }
         });
       })),
       answered ? h("p", { className: "de-q-why" },
@@ -15003,7 +15018,7 @@ Error generating stack: ` + i.message + `
     return h("div", { className: "de-page-body de-quiz" },
       h("p", { className: "de-kicker" }, `Unit\u00E9 ${lesson.num} \u00B7 \u0627\u062E\u062A\u0628\u0631 \u0646\u0641\u0633\u0643`),
       h("h2", { className: "de-page-title" }, lesson.arTitle),
-      h("p", { className: "de-page-hint" }, "٦٠ سؤال على الدرس: كلمات وقواعد. اختار إجابة واحدة، والصح بيبقى أخضر والغلط أحمر."),
+      h("p", { className: "de-page-hint" }, `${lesson.items.length.toLocaleString("ar-EG")} سؤال على الدرس: كلمات وقواعد. اختار إجابة واحدة، والصح بيبقى أخضر والغلط أحمر.`),
       h("div", { className: "de-score" },
         h("div", { className: "de-score-row" },
           h("span", { className: "de-score-num", dir: "ltr" }, `${correct} / ${lesson.items.length}`),
@@ -15424,8 +15439,8 @@ Error generating stack: ` + i.message + `
             h("button", { type: "button", className: "de-btn de-video-link", onClick: jumpExplain }, "ابدأ الشرح الكامل من الوحدة الأولى"),
             h("div", { className: "de-cover-stats" },
               h("span", null, "٤ وحدات"),
-              h("span", null, "٢٤٠ سؤال اختيار"),
-              h("span", null, "٣ نماذج امتحانات")),
+              hasQuiz ? h("span", null, `${(window.frenchBookQuiz || []).reduce((n, unit) => n + unit.items.length, 0).toLocaleString("ar-EG")} سؤال اختيار`) : null,
+              hasExams ? h("span", null, `${(window.frenchBookExams || []).length.toLocaleString("ar-EG")} نماذج امتحانات`) : null),
             h("p", { className: "de-cover-hint" }, "دوس على أي حرف أو كلمة تسمعها بالفرنساوي، وفي الشرح كل مثال جنبه زرار صوت. اسحب بصبعك أو دوس على السهمين تقلب الصفحة."),
             h(FileButton, { variant: "primary", onClick: () => go2(1) }, "افتح الكتاب")
           ) : null,
