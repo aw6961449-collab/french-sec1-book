@@ -1,0 +1,27 @@
+{
+  "name": "فرنساوي — أولى ثانوي",
+  "short_name": "فرنساوي",
+  "description": "كتاب فرنساوي بيتقلب: الأبجدية، كلمات الوحدات الأربعة، واللي لازم تعرفه للامتحان.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdfcfb",
+  "theme_color": "#4d3533",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
