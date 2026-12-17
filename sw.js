@@ -1,9 +1,16 @@
-const CACHE = 'de-book-v1';
+const CACHE = 'fr-book-v2';
 const ASSETS = [
     './',
     './index.html',
-    './main.js',
-    './main.css',
+    './main.js?v=1',
+    './main.css?v=1',
+    './explain-data.js?v=1',
+    './letters-data.js?v=1',
+    './quiz-l1.js?v=1',
+    './quiz-l2.js?v=1',
+    './quiz-l3.js?v=1',
+    './quiz-l4.js?v=1',
+    './exams-data.js?v=1',
     './manifest.webmanifest',
     './icon-192.png',
     './icon-512.png',
@@ -22,7 +29,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys()
-            .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+            .then((keys) => Promise.all(keys.filter((key) => key.startsWith('fr-book-') && key !== CACHE).map((key) => caches.delete(key))))
             .then(() => self.clients.claim())
     );
 });
@@ -30,6 +37,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const request = event.request;
     if (request.method !== 'GET') return;
+    if (request.mode === 'navigate') {
+        event.respondWith(fetch(request, { cache: 'no-cache' }).catch(() => caches.match('./index.html')));
+        return;
+    }
     event.respondWith(
         caches.match(request).then((cached) => {
             if (cached) return cached;
