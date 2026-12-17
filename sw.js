@@ -1,4 +1,4 @@
-const CACHE = 'fr-book-v4';
+const CACHE = 'fr-book-v5';
 const ASSETS = [
     './',
     './index.html',
@@ -10,7 +10,7 @@ const ASSETS = [
     './quiz-l2.js?v=2',
     './quiz-l3.js?v=2',
     './quiz-l4.js?v=2',
-    './exams-data.js?v=1',
+    './exams-data.js?v=2',
     './manifest.webmanifest',
     './icon-192.png',
     './icon-512.png',
