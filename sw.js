@@ -1,8 +1,8 @@
-const CACHE = 'fr-book-v2';
+const CACHE = 'fr-book-v3';
 const ASSETS = [
     './',
     './index.html',
-    './main.js?v=1',
+    './main.js?v=2',
     './main.css?v=1',
     './explain-data.js?v=1',
     './letters-data.js?v=1',

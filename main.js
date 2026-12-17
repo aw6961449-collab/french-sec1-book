@@ -15120,31 +15120,37 @@ Error generating stack: ` + i.message + `
   function GrammarPage({ page, pages, goTo, speak, speaking }) {
     const lektion = lektionen[page.lessonIndex];
     const speakPrefix = `grammar:${page.lessonIndex}`;
+    const top = h("div", { className: "de-lesson-top" },
+      h("span", { className: "de-chip" }, `Unit\u00E9 ${lektion.num} \u00B7 ${chapters[page.lessonIndex]}`),
+      h("nav", { className: "de-card-nav", "aria-label": "\u0648\u062D\u062F\u0627\u062A \u0627\u0644\u0643\u062A\u0627\u0628" },
+        lektionen.map((item, i) => h("button", {
+          key: item.slug, type: "button", "aria-label": item.arTitle,
+          "aria-current": i === page.lessonIndex ? "page" : undefined,
+          onClick: () => goTo(pages.findIndex((entry) => entry.kind === "grammar" && entry.lessonIndex === i))
+        }, arNums[i]))
+      )
+    );
+    const tests = (lektion.test || []).map((item, i) => h("details", { key: i, className: "de-practice" },
+      h("summary", null, h("span", null, withFrench(item.q)), h("span", { className: "de-reveal" }, "\u0627\u0644\u0625\u062C\u0627\u0628\u0629")),
+      h("div", { className: "de-answer" },
+        h("div", { className: "de-answer-row" }, h("strong", { dir: "auto" }, item.a))
+      )
+    ));
     return h("div", { className: "de-lesson de-page-body" },
-      h("div", { className: "de-lesson-top" },
-        h("span", { className: "de-chip" }, `Unit\u00E9 ${lektion.num} \u00B7 ${chapters[page.lessonIndex]}`),
-        h("nav", { className: "de-card-nav", "aria-label": "وحدات الكتاب" }, lektionen.map((item, i) =>
-          h("button", { key: item.slug, type: "button", "aria-label": item.arTitle,
-            "aria-current": i === page.lessonIndex ? "page" : undefined,
-            onClick: () => goTo(pages.findIndex((entry) => entry.kind === "grammar" && entry.lessonIndex === i)) }, arNums[i]))
-      ),
+      top,
       h("h2", { className: "de-explain-title", lang: "fr", dir: "ltr" }, lektion.title),
-      h("p", { className: "de-idea" }, `${lektion.arTitle} · ${lektion.pages}`),
-      h("h3", { className: "de-section-label" }, "شرح بسيط", h("span", { lang: "fr", dir: "ltr" }, "R\u00E9sum\u00E9")),
+      h("p", { className: "de-idea" }, `${lektion.arTitle} \u00B7 ${lektion.pages}`),
+      h("h3", { className: "de-section-label" }, "\u0634\u0631\u062D \u0628\u0633\u064A\u0637", h("span", { lang: "fr", dir: "ltr" }, "R\u00E9sum\u00E9")),
       h("p", { className: "de-teach" }, withFrench(lektion.grammar)),
-      h("h3", { className: "de-section-label" }, "مثال", h("span", { lang: "fr", dir: "ltr" }, "Exemple")),
+      h("h3", { className: "de-section-label" }, "\u0645\u062B\u0627\u0644", h("span", { lang: "fr", dir: "ltr" }, "Exemple")),
       h(ExamplePairs, { pairs: [[lektion.example.de, lektion.example.ar]], speak, speaking, speakPrefix }),
-      h("h3", { className: "de-section-label" }, "لازم تعرفه للامتحان", h("span", null, "\u0627\u0644\u0623\u0633\u0627\u0633\u064A\u0627\u062A")),
+      h("h3", { className: "de-section-label" }, "\u0644\u0627\u0632\u0645 \u062A\u0639\u0631\u0641\u0647 \u0644\u0644\u0627\u0645\u062A\u062D\u0627\u0646"),
       h("ul", { className: "de-exam" }, (examEssentials[lektion.slug] || []).map((line) => h("li", { key: line }, withFrench(line)))),
-      h("h3", { className: "de-section-label" }, "جرّب بنفسك", h("span", null, "الجواب مخفي")),
-      h("div", { className: "de-phrase-list" }, (lektion.test || []).map((item, i) => h("details", { key: i, className: "de-practice" },
-        h("summary", null, h("span", null, withFrench(item.q)), h("span", { className: "de-reveal" }, "الإجابة")),
-        h("div", { className: "de-answer" },
-          h("div", { className: "de-answer-row" }, h("strong", { dir: "auto" }, item.a))
-        )
-      )))),
+      h("h3", { className: "de-section-label" }, "\u062C\u0631\u0651\u0628 \u0628\u0646\u0641\u0633\u0643", h("span", null, "\u0627\u0644\u062C\u0648\u0627\u0628 \u0645\u062E\u0641\u064A")),
+      h("div", { className: "de-phrase-list" }, tests),
       h("button", { type: "button", className: "de-btn de-explain-link",
-        onClick: () => goTo(pages.findIndex((entry) => entry.kind === "explain" && entry.lessonIndex === page.lessonIndex && entry.pointIndex === -1)) }, "الشرح الكامل للدرس ده")
+        onClick: () => goTo(pages.findIndex((entry) => entry.kind === "explain" && entry.lessonIndex === page.lessonIndex && entry.pointIndex === -1)) },
+        "\u0627\u0644\u0634\u0631\u062D \u0627\u0644\u0643\u0627\u0645\u0644 \u0644\u0644\u062F\u0631\u0633 \u062F\u0647")
     );
   }
   function ExplainPage({ page, goTo, pages, speak, speaking }) {
